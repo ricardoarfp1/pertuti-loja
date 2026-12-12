@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pertuti Agropecuária - protótipo da loja</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Source Sans 3',sans-serif;color:#0A2548;background:#F5F6F8;min-height:100vh}
+button,input,select{font:inherit}
+h1,h2{font-family:'Zilla Slab',serif}
+.bar{background:#0A2548;color:#fff;padding:8px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.bar span{font-size:14px}
+.tabs{display:flex;gap:8px}
+.tab{min-height:44px;padding:0 18px;border:2px solid #FBAE17;border-radius:6px;cursor:pointer;font-weight:700;background:#0A2548;color:#fff}
+.tab.on{background:#FBAE17;color:#0A2548}
+header{background:#fff;border-bottom:4px solid #FBAE17}
+.wrap{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.logo{height:104px;width:auto}
+.info{display:flex;flex-direction:column;gap:2px;font-size:16px}
+.cta{display:flex;flex-direction:column;gap:6px}
+.btn-wa{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;background:#FBAE17;color:#0A2548;font-weight:700;border-radius:6px;text-decoration:none}
+.free{background:#0A2548;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:6px 12px;border-radius:6px}
+main{max-width:1120px;margin:0 auto;padding:28px 20px;display:flex;flex-direction:column;gap:22px}
+main h1{margin:0;font-size:34px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600}
+input[type=text],input[type=search],select{min-height:44px;padding:0 12px;border:1px solid #8993a4;border-radius:6px;background:#fff}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cat{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #0A2548;cursor:pointer;font-weight:600;background:#fff;color:#0A2548}
+.cat.on{background:#0A2548;color:#fff}
+.cart{background:#fff;border:2px solid #0A2548;border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.cart h2{margin:0;font-size:22px}
+.line{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid #dfe3ea;padding-bottom:8px}
+.line .nm{flex:1 1 220px;display:flex;flex-direction:column}
+.muted{color:#4a5874;font-size:14px}
+.qty{display:flex;gap:8px;align-items:center}
+.qb{width:44px;height:44px;border:1px solid #0A2548;border-radius:6px;background:#fff;color:#0A2548;cursor:pointer}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:4px;font-size:20px}
+.send{min-height:48px;display:flex;align-items:center;justify-content:center;background:#0A2548;color:#fff;font-weight:700;border-radius:6px;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #dfe3ea;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.ph{height:170px;background:#E9ECF2;display:flex;align-items:center;justify-content:center;color:#4a5874}
+.ph img{width:100%;height:170px;object-fit:cover}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex-grow:1}
+.body h3{margin:0;font-size:19px}
+.price{font-size:24px;font-weight:700}
+.acts{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.add{min-height:44px;background:#fff;color:#0A2548;border:1px solid #0A2548;border-radius:6px;font-weight:600;cursor:pointer}
+.wa2{min-height:44px;display:flex;align-items:center;justify-content:center;background:#FBAE17;color:#0A2548;font-weight:700;border-radius:6px;text-decoration:none}
+.wa3{min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #0A2548;color:#0A2548;font-weight:700;border-radius:6px;text-decoration:none}
+.out{color:#9a3412;font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:12px}
+.stat{flex:1 1 160px;background:#fff;border:1px solid #dfe3ea;border-radius:8px;padding:14px}
+.stat b{display:block;font-size:28px}
+.box{background:#fff;border:1px solid #dfe3ea;border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.box h2{margin:0;font-size:22px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.row label{flex:1 1 180px}
+.chk{flex-direction:row;align-items:center;gap:10px;min-height:44px;flex:0 0 auto!important}
+.chk input{width:24px;height:24px}
+.save{min-height:48px;padding:0 26px;background:#0A2548;color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer}
+.ghost{min-height:48px;padding:0 20px;background:#fff;color:#0A2548;border:1px solid #0A2548;border-radius:6px;cursor:pointer}
+.prow{background:#fff;border:1px solid #dfe3ea;border-radius:8px;padding:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.prow.off{background:#E9ECF2}
+.prow .t{flex:1 1 260px}
+.sg{display:flex;flex-wrap:wrap;gap:6px}
+.sb{min-height:44px;padding:0 12px;border:1px solid #0A2548;border-radius:6px;cursor:pointer;background:#fff;color:#0A2548}
+.sb.on{background:#0A2548;color:#fff}
+.sb.ed{background:#FBAE17;border-color:#FBAE17;font-weight:700}
+footer{background:#0A2548;color:#fff;padding:28px 20px}
+footer .wrap{padding:0;gap:28px;align-items:flex-start}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span>Protótipo para aprovação. Produtos e preços são exemplos e não ficam salvos ao recarregar.</span>
+  <div class="tabs">
+    <button class="tab" id="tab-store" data-act="view" data-v="store">Loja (cliente)</button>
+    <button class="tab" id="tab-admin" data-act="view" data-v="admin">Painel (lojista)</button>
+  </div>
+</div>
+<header><div class="wrap">
+  <img class="logo" src="logo.png" alt="Pertuti Agropecuária">
+  <div class="info"><strong>Rua Rui Barbosa, 1409 E, Chapecó e região</strong><span>Segunda a sexta: 08:00 às 12:00 e 13:30 às 18:00</span></div>
+  <div class="cta">
+    <a class="btn-wa" href="https://wa.me/5549988042616" target="_blank" rel="noopener">WhatsApp (49) 98804-2616</a>
+    <span class="free" id="free"></span>
+  </div>
+</div></header>
+<div id="app"></div>
+<footer><div class="wrap">
+  <div><strong>Casa Pertuti Ltda</strong><br>E-mail: casapertuti@gmail.com</div>
+  <div>Rua Rui Barbosa, 1409 E<br>Chapecó, SC</div>
+  <div>Telefone: (49) 3329-1533<br>WhatsApp: (49) 98804-2616</div>
+  <div>Instagram: @agro_pertuti<br>Facebook: Agropecuária Pertuti</div>
+</div></footer>
+
+<script>
+var CATS = ['Cães e gatos','Grandes animais','Aves e pássaros','Jardim e horta','Ferramentas'];
+var S = {
+  view:'store', cat:'Todos', query:'', order:{}, editId:null, freeOn:true, freeMin:'150,00',
+  fName:'', fPrice:'', fCat:CATS[0], fPhoto:'', message:'',
+  items:[
+    {id:1,name:'Ração para cães adultos 15 kg',cat:'Cães e gatos',price:'129,90',status:'on'},
+    {id:2,name:'Ração para gatos 10 kg',cat:'Cães e gatos',price:'139,90',status:'on'},
+    {id:3,name:'Sal mineral para bovinos 25 kg',cat:'Grandes animais',price:'98,00',status:'on'},
+    {id:4,name:'Ração para equinos 40 kg',cat:'Grandes animais',price:'',status:'on'},
+    {id:5,name:'Mistura para pássaros 500 g',cat:'Aves e pássaros',price:'9,50',status:'on'},
+    {id:6,name:'Ração para aves de postura 20 kg',cat:'Aves e pássaros',price:'74,00',status:'out'},
+    {id:7,name:'Substrato para plantas 20 kg',cat:'Jardim e horta',price:'24,90',status:'on'},
+    {id:8,name:'Enxada com cabo',cat:'Ferramentas',price:'59,90',status:'on'},
+    {id:9,name:'Pulverizador manual 5 L',cat:'Ferramentas',price:'68,00',status:'off'}
+  ]
+};
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function num(v){var t=String(v||'').replace(/[^0-9,.]/g,'');if(!t)return null;t=t.indexOf(',')>=0?t.replace(/\./g,'').replace(',','.'):t;var n=parseFloat(t);return isNaN(n)?null:n;}
+function fmt(n){return 'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function priceText(p){var n=num(p.price);return n===null?'Sob consulta':fmt(n);}
+function wa(t){return 'https://wa.me/5549988042616?text='+encodeURIComponent(t);}
+function freeText(){var m=num(S.freeMin);return (m===null||m<=0)?'Frete grátis em todas as compras':'Frete grátis em compras acima de '+fmt(m);}
+function find(id){return S.items.filter(function(x){return x.id===id;})[0];}
+function qty(id,d){var q=(S.order[id]||0)+d;if(q<=0)delete S.order[id];else S.order[id]=q;render();}
+
+function storeHTML(){
+  var shop=S.items.filter(function(p){return p.status!=='off'&&(S.cat==='Todos'||p.cat===S.cat)&&p.name.toLowerCase().indexOf(S.query.toLowerCase())>=0;});
+  var h='<main><h1>Tudo para o campo, o jardim e seus animais</h1>';
+  h+='<label>Buscar produto<input type="search" id="q" value="'+esc(S.query)+'" placeholder="Ex.: ração, enxada, semente"></label>';
+  h+='<div class="cats">'+['Todos'].concat(CATS).map(function(c){return '<button class="cat'+(S.cat===c?' on':'')+'" data-act="cat" data-v="'+esc(c)+'">'+esc(c)+'</button>';}).join('')+'</div>';
+  var ord=S.items.filter(function(p){return p.status==='on'&&S.order[p.id];});
+  if(ord.length){
+    var total=0,consult=false,lines=[];
+    h+='<section class="cart"><h2>Sua lista</h2>';
+    ord.forEach(function(p){
+      var n=num(p.price),q=S.order[p.id];
+      if(n===null){consult=true;lines.push(q+' x '+p.name+' (sob consulta)');}
+      else{total+=n*q;lines.push(q+' x '+p.name+' ('+fmt(n)+' cada) = '+fmt(n*q));}
+      h+='<div class="line"><div class="nm"><span>'+esc(p.name)+'</span><span class="muted">'+(n===null?'Sob consulta':fmt(n)+' cada')+'</span></div>';
+      h+='<strong style="min-width:110px;text-align:right">'+(n===null?'Sob consulta':fmt(n*q))+'</strong>';
+      h+='<div class="qty"><button class="qb" aria-label="Diminuir quantidade" data-act="qty" data-id="'+p.id+'" data-d="-1">-</button><strong style="min-width:24px;text-align:center">'+q+'</strong><button class="qb" aria-label="Aumentar quantidade" data-act="qty" data-id="'+p.id+'" data-d="1">+</button></div></div>';
+    });
+    h+='<div class="total"><strong>Total do pedido</strong><strong>'+fmt(total)+'</strong></div>';
+    if(consult)h+='<span class="muted">Itens sob consulta não entram no total. A loja confirma o valor pelo WhatsApp.</span>';
+    var msg='Olá! Gostaria de fazer este pedido:\n'+lines.join('\n')+'\n\nTotal: '+fmt(total)+(consult?' (mais itens sob consulta)':'');
+    h+='<a class="send" href="'+wa(msg)+'" target="_blank" rel="noopener">Enviar lista pelo WhatsApp</a></section>';
+  }
+  h+='<div class="grid">'+shop.map(function(p){
+    var n=num(p.price);
+    var c='<article class="card"><div class="ph">'+(p.photo?'<img src="'+esc(p.photo)+'" alt="">':'<span>Foto do produto</span>')+'</div><div class="body"><span class="muted">'+esc(p.cat)+'</span><h3>'+esc(p.name)+'</h3><div class="price">'+priceText(p)+'</div><div class="acts">';
+    if(p.status==='on'){
+      c+='<a class="wa2" href="'+wa('Olá! Tenho interesse no produto: '+p.name+(n===null?' (sob consulta)':' ('+fmt(n)+')'))+'" target="_blank" rel="noopener">Chamar no WhatsApp</a>';
+      c+='<button class="add" data-act="qty" data-id="'+p.id+'" data-d="1">Adicionar à lista</button>';
+    }else{
+      c+='<span class="out">Sem estoque no momento</span><a class="wa3" href="'+wa('Olá! Quando chega o produto: '+p.name+'?')+'" target="_blank" rel="noopener">Consultar previsão</a>';
+    }
+    return c+'</div></div></article>';
+  }).join('')+'</div>';
+  if(!shop.length)h+='<p>Nenhum produto encontrado. Chame a loja no WhatsApp.</p>';
+  return h+'</main>';
+}
+
+function adminHTML(){
+  var c=function(s){return S.items.filter(function(p){return p.status===s;}).length;};
+  var h='<main><h1>Meus produtos</h1><div class="stats"><div class="stat"><b>'+c('on')+'</b>Disponíveis</div><div class="stat"><b>'+c('out')+'</b>Sem estoque</div><div class="stat"><b>'+c('off')+'</b>Inativos (guardados)</div></div>';
+  h+='<section class="box"><h2>Frete grátis</h2><div class="row"><label class="chk"><input type="checkbox" id="freeOn"'+(S.freeOn?' checked':'')+'>Oferecer frete grátis</label>';
+  if(S.freeOn)h+='<label>Valor mínimo da compra (R$)<input type="text" inputmode="decimal" id="freeMin" value="'+esc(S.freeMin)+'" placeholder="Vazio = todas as compras"></label>';
+  h+='</div><span class="muted">'+(S.freeOn?'Aparece no topo da loja: "'+esc(freeText())+'".':'Frete grátis desativado: a faixa não aparece na loja.')+'</span></section>';
+  h+='<section class="box"><h2>'+(S.editId?'Editar produto':'Cadastrar produto')+'</h2><div class="row">';
+  h+='<label style="flex:2 1 260px">Nome do produto<input type="text" id="fName" value="'+esc(S.fName)+'"></label>';
+  h+='<label>Preço (R$)<input type="text" inputmode="decimal" id="fPrice" value="'+esc(S.fPrice)+'" placeholder="Vazio = sob consulta"></label>';
+  h+='<label>Categoria<select id="fCat">'+CATS.map(function(x){return '<option'+(S.fCat===x?' selected':'')+'>'+esc(x)+'</option>';}).join('')+'</select></label>';
+  h+='<label style="flex:1 1 260px">Foto<input type="file" id="fPhoto" accept="image/*"></label></div>';
+  h+='<div class="row"><button class="save" data-act="save">Salvar produto</button>'+(S.editId?'<button class="ghost" data-act="cancel">Cancelar edição</button>':'')+'<span role="status">'+esc(S.message)+'</span></div></section>';
+  h+=S.items.map(function(p){
+    var b=function(k,l){return '<button class="sb'+(p.status===k?' on':'')+'" data-act="status" data-id="'+p.id+'" data-v="'+k+'">'+l+'</button>';};
+    return '<div class="prow'+(p.status==='off'?' off':'')+'"><div class="t"><strong>'+esc(p.name)+'</strong><div class="muted" style="font-size:16px">'+esc(p.cat)+' | '+priceText(p)+'</div></div><div class="sg">'+b('on','Disponível')+b('out','Sem estoque')+b('off','Inativo')+'<button class="sb ed" data-act="edit" data-id="'+p.id+'">Editar</button></div></div>';
+  }).join('');
+  return h+'</main>';
+}
+
+function render(){
+  var a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart;
+  document.getElementById('app').innerHTML=S.view==='store'?storeHTML():adminHTML();
+  document.getElementById('tab-store').className='tab'+(S.view==='store'?' on':'');
+  document.getElementById('tab-admin').className='tab'+(S.view==='admin'?' on':'');
+  var f=document.getElementById('free');f.textContent=freeText();f.style.display=S.freeOn?'':'none';
+  if(id&&(id==='q'||id==='fName'||id==='fPrice'||id==='freeMin')){var e=document.getElementById(id);if(e){e.focus();try{e.setSelectionRange(pos,pos);}catch(x){}}}
+}
+function readForm(){
+  var g=function(i){var e=document.getElementById(i);return e?e.value:null;};
+  if(g('fName')!==null){S.fName=g('fName');S.fPrice=g('fPrice');S.fCat=g('fCat');}
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]');if(!t)return;
+  var act=t.dataset.act,id=Number(t.dataset.id);
+  if(act==='view'){S.view=t.dataset.v;render();}
+  else if(act==='cat'){S.cat=t.dataset.v;render();}
+  else if(act==='qty'){qty(id,Number(t.dataset.d));}
+  else if(act==='status'){find(id).status=t.dataset.v;render();}
+  else if(act==='edit'){var p=find(id);S.editId=id;S.fName=p.name;S.fPrice=p.price;S.fCat=p.cat;S.fPhoto=p.photo||'';S.message='Altere os campos acima e salve.';render();window.scrollTo(0,0);}
+  else if(act==='cancel'){S.editId=null;S.fName='';S.fPrice='';S.fCat=CATS[0];S.fPhoto='';S.message='';render();}
+  else if(act==='save'){
+    readForm();
+    if(!S.fName.trim()){S.message='Informe o nome do produto.';render();return;}
+    var d={name:S.fName.trim(),price:S.fPrice.trim(),cat:S.fCat,photo:S.fPhoto};
+    if(S.editId){var p2=find(S.editId);for(var k in d)p2[k]=d[k];}
+    else S.items.unshift({id:Date.now(),status:'on',name:d.name,price:d.price,cat:d.cat,photo:d.photo});
+    S.editId=null;S.fName='';S.fPrice='';S.fCat=CATS[0];S.fPhoto='';S.message='Produto salvo. Veja na aba Loja.';render();
+  }
+});
+document.addEventListener('input',function(e){
+  if(e.target.id==='q'){S.query=e.target.value;render();}
+  else if(e.target.id==='freeMin'){S.freeMin=e.target.value;document.getElementById('free').textContent=freeText();}
+});
+document.addEventListener('change',function(e){
+  var i=e.target.id;
+  if(i==='freeOn'){S.freeOn=e.target.checked;render();}
+  else if(i==='freeMin'){S.freeMin=e.target.value;render();}
+  else if(i==='fCat'){S.fCat=e.target.value;}
+  else if(i==='fPhoto'){
+    var f=e.target.files&&e.target.files[0];if(!f)return;
+    var r=new FileReader();r.onload=function(){S.fPhoto=r.result;};r.readAsDataURL(f);
+  }
+});
+render();
+</script>
+</body>
+</html>
