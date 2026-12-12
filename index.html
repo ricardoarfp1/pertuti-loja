@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Pertuti Agropecuária - protótipo da loja</title>
+<meta name="description" content="Casa Pertuti Agropecuária, Chapecó e região. Rações, sal mineral, ferramentas e tudo para o campo, o jardim e seus animais. Peça pelo WhatsApp.">
+<title>Casa Pertuti Agropecuária - Loja online em Chapecó</title>
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -27,7 +27,7 @@ header{background:#fff;border-bottom:4px solid #FBAE17}
 main{max-width:1120px;margin:0 auto;padding:28px 20px;display:flex;flex-direction:column;gap:22px}
 main h1{margin:0;font-size:34px}
 label{display:flex;flex-direction:column;gap:4px;font-weight:600}
-input[type=text],input[type=search],select{min-height:44px;padding:0 12px;border:1px solid #8993a4;border-radius:6px;background:#fff}
+input[type=text],input[type=search],input[type=password],input[type=email],select{min-height:44px;padding:0 12px;border:1px solid #8993a4;border-radius:6px;background:#fff}
 .cats{display:flex;flex-wrap:wrap;gap:8px}
 .cat{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #0A2548;cursor:pointer;font-weight:600;background:#fff;color:#0A2548}
 .cat.on{background:#0A2548;color:#fff}
@@ -72,18 +72,16 @@ input[type=text],input[type=search],select{min-height:44px;padding:0 12px;border
 .sb.ed{background:#FBAE17;border-color:#FBAE17;font-weight:700}
 footer{background:#0A2548;color:#fff;padding:28px 20px}
 footer .wrap{padding:0;gap:28px;align-items:flex-start}
+.topbar{background:#0A2548;color:#fff;padding:8px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.login{max-width:420px;margin:0 auto}
+.linkbtn{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;padding:8px 0;min-height:44px}
+input[type=password],input[type=email]{min-height:44px;padding:0 12px;border:1px solid #8993a4;border-radius:6px;background:#fff}
+.err{color:#9a3412;font-weight:600}
 </style>
 </head>
 <body>
-<div class="bar">
-  <span>Protótipo para aprovação. Produtos e preços são exemplos e não ficam salvos ao recarregar.</span>
-  <div class="tabs">
-    <button class="tab" id="tab-store" data-act="view" data-v="store">Loja (cliente)</button>
-    <button class="tab" id="tab-admin" data-act="view" data-v="admin">Painel (lojista)</button>
-  </div>
-</div>
 <header><div class="wrap">
-  <img class="logo" src="logo.png" alt="Pertuti Agropecuária">
+  <img class="logo" src="logo.png" alt="Casa Pertuti Agropecuária">
   <div class="info"><strong>Rua Rui Barbosa, 1409 E, Chapecó e região</strong><span>Segunda a sexta: 08:00 às 12:00 e 13:30 às 18:00</span></div>
   <div class="cta">
     <a class="btn-wa" href="https://wa.me/5549988042616" target="_blank" rel="noopener">WhatsApp (49) 98804-2616</a>
@@ -95,37 +93,43 @@ footer .wrap{padding:0;gap:28px;align-items:flex-start}
   <div><strong>Casa Pertuti Ltda</strong><br>E-mail: casapertuti@gmail.com</div>
   <div>Rua Rui Barbosa, 1409 E<br>Chapecó, SC</div>
   <div>Telefone: (49) 3329-1533<br>WhatsApp: (49) 98804-2616</div>
-  <div>Instagram: @agro_pertuti<br>Facebook: Agropecuária Pertuti</div>
+  <div>Instagram: @agro_pertuti<br>Facebook: Agropecuária Pertuti<br><a class="linkbtn" href="#lojista" style="display:inline-block">Área do lojista</a></div>
 </div></footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var CATS = ['Cães e gatos','Grandes animais','Aves e pássaros','Jardim e horta','Ferramentas'];
-var S = {
-  view:'store', cat:'Todos', query:'', order:{}, editId:null, freeOn:true, freeMin:'150,00',
-  fName:'', fPrice:'', fCat:CATS[0], fPhoto:'', message:'',
-  items:[
-    {id:1,name:'Ração para cães adultos 15 kg',cat:'Cães e gatos',price:'129,90',status:'on'},
-    {id:2,name:'Ração para gatos 10 kg',cat:'Cães e gatos',price:'139,90',status:'on'},
-    {id:3,name:'Sal mineral para bovinos 25 kg',cat:'Grandes animais',price:'98,00',status:'on'},
-    {id:4,name:'Ração para equinos 40 kg',cat:'Grandes animais',price:'',status:'on'},
-    {id:5,name:'Mistura para pássaros 500 g',cat:'Aves e pássaros',price:'9,50',status:'on'},
-    {id:6,name:'Ração para aves de postura 20 kg',cat:'Aves e pássaros',price:'74,00',status:'out'},
-    {id:7,name:'Substrato para plantas 20 kg',cat:'Jardim e horta',price:'24,90',status:'on'},
-    {id:8,name:'Enxada com cabo',cat:'Ferramentas',price:'59,90',status:'on'},
-    {id:9,name:'Pulverizador manual 5 L',cat:'Ferramentas',price:'68,00',status:'off'}
-  ]
+var SB_URL='https://tzhjlwnflpyiltgtfxmk.supabase.co';
+var SB_KEY='sb_publishable_ZHKdYul6rxnAzwb4KODLOw_ly-3MEaG';
+var sb=window.supabase.createClient(SB_URL,SB_KEY);
+var CATS=['Cães e gatos','Grandes animais','Aves e pássaros','Jardim e horta','Ferramentas'];
+var S={
+  view:location.hash==='#lojista'?'admin':'store', cat:'Todos', query:'', order:{}, editId:null,
+  freeOn:true, freeMin:'150,00', fName:'', fPrice:'', fCat:CATS[0], fPhoto:'', fFile:null, message:'',
+  items:[], loading:true, error:'', session:null, busy:false, loginMsg:'', passMsg:'', setMsg:''
 };
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function num(v){var t=String(v||'').replace(/[^0-9,.]/g,'');if(!t)return null;t=t.indexOf(',')>=0?t.replace(/\./g,'').replace(',','.'):t;var n=parseFloat(t);return isNaN(n)?null:n;}
+function num(v){var t=String(v==null?'':v).replace(/[^0-9,.]/g,'');if(!t)return null;t=t.indexOf(',')>=0?t.replace(/\./g,'').replace(',','.'):t;var n=parseFloat(t);return isNaN(n)?null:n;}
 function fmt(n){return 'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function priceText(p){var n=num(p.price);return n===null?'Sob consulta':fmt(n);}
+function priceText(p){return p.price==null?'Sob consulta':fmt(Number(p.price));}
 function wa(t){return 'https://wa.me/5549988042616?text='+encodeURIComponent(t);}
 function freeText(){var m=num(S.freeMin);return (m===null||m<=0)?'Frete grátis em todas as compras':'Frete grátis em compras acima de '+fmt(m);}
 function find(id){return S.items.filter(function(x){return x.id===id;})[0];}
 function qty(id,d){var q=(S.order[id]||0)+d;if(q<=0)delete S.order[id];else S.order[id]=q;render();}
+function moneyStr(n){return n==null?'':String(n).replace('.',',');}
+
+function loadData(){
+  return Promise.all([
+    sb.from('products').select('*').order('created_at',{ascending:false}),
+    sb.from('store_settings').select('*').eq('id',1).maybeSingle()
+  ]).then(function(r){
+    if(r[0].error){S.error='Não foi possível carregar os produtos agora. Recarregue a página ou chame a loja no WhatsApp.';}
+    else{S.error='';S.items=r[0].data||[];}
+    if(r[1].data){S.freeOn=r[1].data.free_on;S.freeMin=moneyStr(r[1].data.free_min);}
+    S.loading=false;render();
+  }).catch(function(){S.error='Sem conexão. Verifique a internet e recarregue a página.';S.loading=false;render();});
+}
 
 function storeHTML(){
-  var shop=S.items.filter(function(p){return p.status!=='off'&&(S.cat==='Todos'||p.cat===S.cat)&&p.name.toLowerCase().indexOf(S.query.toLowerCase())>=0;});
+  var shop=S.items.filter(function(p){return p.status!=='off'&&(S.cat==='Todos'||p.category===S.cat)&&p.name.toLowerCase().indexOf(S.query.toLowerCase())>=0;});
   var h='<main><h1>Tudo para o campo, o jardim e seus animais</h1>';
   h+='<label>Buscar produto<input type="search" id="q" value="'+esc(S.query)+'" placeholder="Ex.: ração, enxada, semente"></label>';
   h+='<div class="cats">'+['Todos'].concat(CATS).map(function(c){return '<button class="cat'+(S.cat===c?' on':'')+'" data-act="cat" data-v="'+esc(c)+'">'+esc(c)+'</button>';}).join('')+'</div>';
@@ -134,7 +138,7 @@ function storeHTML(){
     var total=0,consult=false,lines=[];
     h+='<section class="cart"><h2>Sua lista</h2>';
     ord.forEach(function(p){
-      var n=num(p.price),q=S.order[p.id];
+      var n=p.price==null?null:Number(p.price),q=S.order[p.id];
       if(n===null){consult=true;lines.push(q+' x '+p.name+' (sob consulta)');}
       else{total+=n*q;lines.push(q+' x '+p.name+' ('+fmt(n)+' cada) = '+fmt(n*q));}
       h+='<div class="line"><div class="nm"><span>'+esc(p.name)+'</span><span class="muted">'+(n===null?'Sob consulta':fmt(n)+' cada')+'</span></div>';
@@ -146,9 +150,11 @@ function storeHTML(){
     var msg='Olá! Gostaria de fazer este pedido:\n'+lines.join('\n')+'\n\nTotal: '+fmt(total)+(consult?' (mais itens sob consulta)':'');
     h+='<a class="send" href="'+wa(msg)+'" target="_blank" rel="noopener">Enviar lista pelo WhatsApp</a></section>';
   }
+  if(S.loading)return h+'<p>Carregando produtos...</p></main>';
+  if(S.error)return h+'<p class="err">'+esc(S.error)+'</p></main>';
   h+='<div class="grid">'+shop.map(function(p){
-    var n=num(p.price);
-    var c='<article class="card"><div class="ph">'+(p.photo?'<img src="'+esc(p.photo)+'" alt="">':'<span>Foto do produto</span>')+'</div><div class="body"><span class="muted">'+esc(p.cat)+'</span><h3>'+esc(p.name)+'</h3><div class="price">'+priceText(p)+'</div><div class="acts">';
+    var n=p.price==null?null:Number(p.price);
+    var c='<article class="card"><div class="ph">'+(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="'+esc(p.name)+'" loading="lazy">':'<span>Sem foto</span>')+'</div><div class="body"><span class="muted">'+esc(p.category)+'</span><h3>'+esc(p.name)+'</h3><div class="price">'+priceText(p)+'</div><div class="acts">';
     if(p.status==='on'){
       c+='<a class="wa2" href="'+wa('Olá! Tenho interesse no produto: '+p.name+(n===null?' (sob consulta)':' ('+fmt(n)+')'))+'" target="_blank" rel="noopener">Chamar no WhatsApp</a>';
       c+='<button class="add" data-act="qty" data-id="'+p.id+'" data-d="1">Adicionar à lista</button>';
@@ -157,34 +163,46 @@ function storeHTML(){
     }
     return c+'</div></div></article>';
   }).join('')+'</div>';
-  if(!shop.length)h+='<p>Nenhum produto encontrado. Chame a loja no WhatsApp.</p>';
+  if(!shop.length)h+='<p>'+(S.items.length?'Nenhum produto encontrado. Chame a loja no WhatsApp.':'Estamos montando o catálogo. Enquanto isso, chame a loja no WhatsApp.')+'</p>';
   return h+'</main>';
 }
 
+function loginHTML(){
+  return '<main><div class="box login"><h2>Área do lojista</h2><form id="loginForm" class="box" style="border:0;padding:0">'+
+  '<label>E-mail<input type="email" id="lEmail" autocomplete="username" required></label>'+
+  '<label>Senha<input type="password" id="lPass" autocomplete="current-password" required></label>'+
+  '<button class="save" type="submit"'+(S.busy?' disabled':'')+'>'+(S.busy?'Entrando...':'Entrar')+'</button>'+
+  '<span class="err" role="status">'+esc(S.loginMsg)+'</span></form>'+
+  '<a href="#" data-act="toStore">Voltar para a loja</a></div></main>';
+}
+
 function adminHTML(){
+  if(!S.session)return loginHTML();
   var c=function(s){return S.items.filter(function(p){return p.status===s;}).length;};
-  var h='<main><h1>Meus produtos</h1><div class="stats"><div class="stat"><b>'+c('on')+'</b>Disponíveis</div><div class="stat"><b>'+c('out')+'</b>Sem estoque</div><div class="stat"><b>'+c('off')+'</b>Inativos (guardados)</div></div>';
+  var h='<main><div class="row" style="justify-content:space-between"><h1>Meus produtos</h1><div class="row"><button class="ghost" data-act="toStore">Ver a loja</button><button class="ghost" data-act="logout">Sair</button></div></div>';
+  h+='<div class="stats"><div class="stat"><b>'+c('on')+'</b>Disponíveis</div><div class="stat"><b>'+c('out')+'</b>Sem estoque</div><div class="stat"><b>'+c('off')+'</b>Inativos (guardados)</div></div>';
   h+='<section class="box"><h2>Frete grátis</h2><div class="row"><label class="chk"><input type="checkbox" id="freeOn"'+(S.freeOn?' checked':'')+'>Oferecer frete grátis</label>';
   if(S.freeOn)h+='<label>Valor mínimo da compra (R$)<input type="text" inputmode="decimal" id="freeMin" value="'+esc(S.freeMin)+'" placeholder="Vazio = todas as compras"></label>';
-  h+='</div><span class="muted">'+(S.freeOn?'Aparece no topo da loja: "'+esc(freeText())+'".':'Frete grátis desativado: a faixa não aparece na loja.')+'</span></section>';
+  h+='</div><span class="muted">'+(S.freeOn?'Aparece no topo da loja: "'+esc(freeText())+'".':'Frete grátis desativado: a faixa não aparece na loja.')+'</span><span role="status">'+esc(S.setMsg)+'</span></section>';
   h+='<section class="box"><h2>'+(S.editId?'Editar produto':'Cadastrar produto')+'</h2><div class="row">';
   h+='<label style="flex:2 1 260px">Nome do produto<input type="text" id="fName" value="'+esc(S.fName)+'"></label>';
   h+='<label>Preço (R$)<input type="text" inputmode="decimal" id="fPrice" value="'+esc(S.fPrice)+'" placeholder="Vazio = sob consulta"></label>';
   h+='<label>Categoria<select id="fCat">'+CATS.map(function(x){return '<option'+(S.fCat===x?' selected':'')+'>'+esc(x)+'</option>';}).join('')+'</select></label>';
-  h+='<label style="flex:1 1 260px">Foto<input type="file" id="fPhoto" accept="image/*"></label></div>';
-  h+='<div class="row"><button class="save" data-act="save">Salvar produto</button>'+(S.editId?'<button class="ghost" data-act="cancel">Cancelar edição</button>':'')+'<span role="status">'+esc(S.message)+'</span></div></section>';
+  h+='<label style="flex:1 1 260px">Foto'+(S.fPhoto&&!S.fFile?' (já tem foto; escolha outra para trocar)':'')+'<input type="file" id="fPhoto" accept="image/*"></label></div>';
+  h+='<div class="row"><button class="save" data-act="save"'+(S.busy?' disabled':'')+'>'+(S.busy?'Salvando...':'Salvar produto')+'</button>'+(S.editId?'<button class="ghost" data-act="cancel">Cancelar edição</button>':'')+'<span role="status">'+esc(S.message)+'</span></div></section>';
   h+=S.items.map(function(p){
     var b=function(k,l){return '<button class="sb'+(p.status===k?' on':'')+'" data-act="status" data-id="'+p.id+'" data-v="'+k+'">'+l+'</button>';};
-    return '<div class="prow'+(p.status==='off'?' off':'')+'"><div class="t"><strong>'+esc(p.name)+'</strong><div class="muted" style="font-size:16px">'+esc(p.cat)+' | '+priceText(p)+'</div></div><div class="sg">'+b('on','Disponível')+b('out','Sem estoque')+b('off','Inativo')+'<button class="sb ed" data-act="edit" data-id="'+p.id+'">Editar</button></div></div>';
+    return '<div class="prow'+(p.status==='off'?' off':'')+'"><div class="t"><strong>'+esc(p.name)+'</strong><div class="muted" style="font-size:16px">'+esc(p.category)+' | '+priceText(p)+'</div></div><div class="sg">'+b('on','Disponível')+b('out','Sem estoque')+b('off','Inativo')+'<button class="sb ed" data-act="edit" data-id="'+p.id+'">Editar</button></div></div>';
   }).join('');
+  if(!S.items.length)h+='<p>Nenhum produto cadastrado ainda. Use o formulário acima.</p>';
+  h+='<section class="box"><h2>Alterar senha</h2><div class="row"><label>Nova senha (mínimo 8 caracteres)<input type="password" id="newPass" autocomplete="new-password"></label><button class="save" data-act="pass">Salvar nova senha</button><span role="status">'+esc(S.passMsg)+'</span></div></section>';
   return h+'</main>';
 }
 
 function render(){
+  if(S.view==='admin'&&S.session)readForm();
   var a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart;
   document.getElementById('app').innerHTML=S.view==='store'?storeHTML():adminHTML();
-  document.getElementById('tab-store').className='tab'+(S.view==='store'?' on':'');
-  document.getElementById('tab-admin').className='tab'+(S.view==='admin'?' on':'');
   var f=document.getElementById('free');f.textContent=freeText();f.style.display=S.freeOn?'':'none';
   if(id&&(id==='q'||id==='fName'||id==='fPrice'||id==='freeMin')){var e=document.getElementById(id);if(e){e.focus();try{e.setSelectionRange(pos,pos);}catch(x){}}}
 }
@@ -192,23 +210,69 @@ function readForm(){
   var g=function(i){var e=document.getElementById(i);return e?e.value:null;};
   if(g('fName')!==null){S.fName=g('fName');S.fPrice=g('fPrice');S.fCat=g('fCat');}
 }
+function resetForm(){S.editId=null;S.fName='';S.fPrice='';S.fCat=CATS[0];S.fPhoto='';S.fFile=null;}
+function resize(file){return new Promise(function(res,rej){
+  var img=new Image(),u=URL.createObjectURL(file);
+  img.onload=function(){var m=900,s=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(function(b){URL.revokeObjectURL(u);b?res(b):rej(new Error('img'));},'image/jpeg',0.82);};
+  img.onerror=function(){rej(new Error('img'));};img.src=u;});}
+
+function saveProduct(){
+  readForm();
+  if(!S.fName.trim()){S.message='Informe o nome do produto.';render();return;}
+  if(S.busy)return;
+  S.busy=true;S.message='';render();
+  var up=S.fFile?resize(S.fFile).then(function(blob){
+    var name=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+    return sb.storage.from('produtos').upload(name,blob,{contentType:'image/jpeg'}).then(function(r){
+      if(r.error)throw r.error;return sb.storage.from('produtos').getPublicUrl(name).data.publicUrl;});
+  }):Promise.resolve(S.fPhoto||null);
+  up.then(function(url){
+    var d={name:S.fName.trim(),price:num(S.fPrice),category:S.fCat,photo_url:url};
+    return S.editId?sb.from('products').update(d).eq('id',S.editId):sb.from('products').insert(d);
+  }).then(function(r){
+    if(r.error)throw r.error;
+    resetForm();S.message='Produto salvo. Já aparece na loja.';S.busy=false;return loadData();
+  }).catch(function(){S.busy=false;S.message='Não foi possível salvar. Confira a internet e a foto e tente de novo.';render();});
+}
+function setStatus(id,st){
+  sb.from('products').update({status:st}).eq('id',id).then(function(r){
+    if(r.error){S.message='Não foi possível alterar o status.';render();}else{var p=find(id);if(p)p.status=st;render();}
+  });
+}
+function saveSettings(){
+  var m=num(S.freeMin);
+  sb.from('store_settings').update({free_on:S.freeOn,free_min:m}).eq('id',1).then(function(r){
+    S.setMsg=r.error?'Não foi possível salvar o frete grátis.':'Frete grátis salvo.';render();
+  });
+}
+
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-act]');if(!t)return;
   var act=t.dataset.act,id=Number(t.dataset.id);
-  if(act==='view'){S.view=t.dataset.v;render();}
-  else if(act==='cat'){S.cat=t.dataset.v;render();}
+  if(act==='cat'){S.cat=t.dataset.v;render();}
   else if(act==='qty'){qty(id,Number(t.dataset.d));}
-  else if(act==='status'){find(id).status=t.dataset.v;render();}
-  else if(act==='edit'){var p=find(id);S.editId=id;S.fName=p.name;S.fPrice=p.price;S.fCat=p.cat;S.fPhoto=p.photo||'';S.message='Altere os campos acima e salve.';render();window.scrollTo(0,0);}
-  else if(act==='cancel'){S.editId=null;S.fName='';S.fPrice='';S.fCat=CATS[0];S.fPhoto='';S.message='';render();}
-  else if(act==='save'){
-    readForm();
-    if(!S.fName.trim()){S.message='Informe o nome do produto.';render();return;}
-    var d={name:S.fName.trim(),price:S.fPrice.trim(),cat:S.fCat,photo:S.fPhoto};
-    if(S.editId){var p2=find(S.editId);for(var k in d)p2[k]=d[k];}
-    else S.items.unshift({id:Date.now(),status:'on',name:d.name,price:d.price,cat:d.cat,photo:d.photo});
-    S.editId=null;S.fName='';S.fPrice='';S.fCat=CATS[0];S.fPhoto='';S.message='Produto salvo. Veja na aba Loja.';render();
+  else if(act==='toStore'){e.preventDefault();S.view='store';history.replaceState(null,'',location.pathname);render();}
+  else if(act==='logout'){sb.auth.signOut().then(function(){S.session=null;render();});}
+  else if(act==='status'){readForm();setStatus(id,t.dataset.v);}
+  else if(act==='edit'){var p=find(id);S.editId=id;S.fName=p.name;S.fPrice=moneyStr(p.price);S.fCat=p.category;S.fPhoto=p.photo_url||'';S.fFile=null;S.message='Altere os campos acima e salve.';render();window.scrollTo(0,0);}
+  else if(act==='cancel'){resetForm();S.message='';render();}
+  else if(act==='save'){saveProduct();}
+  else if(act==='pass'){
+    var np=document.getElementById('newPass').value;
+    if(np.length<8){S.passMsg='A senha precisa ter pelo menos 8 caracteres.';render();return;}
+    sb.auth.updateUser({password:np}).then(function(r){S.passMsg=r.error?'Não foi possível alterar a senha. Saia e entre de novo.':'Senha alterada.';render();});
   }
+});
+document.addEventListener('submit',function(e){
+  if(e.target.id!=='loginForm')return;
+  e.preventDefault();
+  var em=document.getElementById('lEmail').value.trim(),pw=document.getElementById('lPass').value;
+  S.busy=true;S.loginMsg='';render();
+  sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){
+    S.busy=false;
+    if(r.error){S.loginMsg='E-mail ou senha incorretos.';render();}
+    else{S.session=r.data.session;S.loginMsg='';loadData();}
+  });
 });
 document.addEventListener('input',function(e){
   if(e.target.id==='q'){S.query=e.target.value;render();}
@@ -216,15 +280,15 @@ document.addEventListener('input',function(e){
 });
 document.addEventListener('change',function(e){
   var i=e.target.id;
-  if(i==='freeOn'){S.freeOn=e.target.checked;render();}
-  else if(i==='freeMin'){S.freeMin=e.target.value;render();}
+  if(i==='freeOn'){S.freeOn=e.target.checked;S.setMsg='';render();saveSettings();}
+  else if(i==='freeMin'){S.freeMin=e.target.value;S.setMsg='';render();saveSettings();}
   else if(i==='fCat'){S.fCat=e.target.value;}
-  else if(i==='fPhoto'){
-    var f=e.target.files&&e.target.files[0];if(!f)return;
-    var r=new FileReader();r.onload=function(){S.fPhoto=r.result;};r.readAsDataURL(f);
-  }
+  else if(i==='fPhoto'){var f=e.target.files&&e.target.files[0];S.fFile=f||null;S.message=f?'Foto escolhida: '+f.name:'';}
 });
+window.addEventListener('hashchange',function(){S.view=location.hash==='#lojista'?'admin':'store';render();});
+sb.auth.onAuthStateChange(function(ev,session){S.session=session;setTimeout(function(){if(S.view==='admin')loadData();},0);});
 render();
+sb.auth.getSession().then(function(r){S.session=r.data.session;loadData();});
 </script>
 </body>
 </html>
